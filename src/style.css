@@ -1,23 +1,15 @@
-@font-face {
-  font-family: 'GFF Latin Regular';
-  src: url('/font/gff-latin-regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 @import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=JetBrains+Mono:wght@400;500;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "GFF Latin Regular", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-logo: "Alex Brush", cursive;
 }
 
 @layer base {
   body {
-    font-family: 'GFF Latin Regular', ui-sans-serif, system-ui, sans-serif;
+    font-family: ui-sans-serif, system-ui, sans-serif;
     background-color: #fafafa;
     color: #09090b;
     overflow-x: hidden;
@@ -27,30 +19,22 @@
     user-select: none;
   }
 
-  /* Allow text selection specifically for input, textareas, and other elements users must edit/copy */
+  /* Allow text selection specifically ONLY for input, textareas, and other elements users must edit */
   input, 
   textarea, 
   [contenteditable="true"], 
-  .selectable, 
-  .btn-quick-copy, 
-  #live-preview-box, 
-  #workspace-textarea,
-  .preset-code, 
-  .font-preview-item,
-  span[data-copy],
-  code,
-  pre {
+  #workspace-textarea {
     -webkit-user-select: text;
     -moz-user-select: text;
     -ms-user-select: text;
     user-select: text;
   }
-}
+
 
 /* Custom transitions and scrollbars */
 * {
   scrollbar-width: auto;
-  scrollbar-color: #d4d4d8 #f4f4f5;
+  scrollbar-color: #22c55e transparent;
 }
 
 /* Sticky stuck states */
@@ -84,18 +68,20 @@
 
 ::-webkit-scrollbar {
   width: 10px;
-  height: 15px;
+  height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #f4f4f5;
+  background: #00cc99;
+  border-radius: 50px;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d4d4d8;
-  border-radius: 9999px;
-  border: 2px solid #f4f4f5;
+  background: #6600ff;
+  border-radius: 5px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #e11d48;
+::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 /* Free Fire Glow/Sparkle effect [c] */

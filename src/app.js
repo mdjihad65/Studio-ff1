@@ -399,7 +399,7 @@ function renderAllPresets() {
           </div>
           <div class="flex flex-col gap-1">
             <div class="relative bg-zinc-50 border border-zinc-200 rounded-lg py-1.5 px-2.5 flex items-center justify-between">
-              <code class="font-mono text-[11px] text-zinc-600 select-all break-all pr-8 leading-relaxed">${preset.rawCode}</code>
+              <code class="font-mono text-[11px] text-zinc-600 select-none break-all pr-8 leading-relaxed">${preset.rawCode}</code>
               <button class="absolute right-2 text-zinc-400 hover:text-zinc-900 transition-colors p-1" title="${preset.description}" disabled>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 111.063.852l-.708 2.836a.75.75 0 001.063.852l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
@@ -920,7 +920,7 @@ function generateAllFancyText() {
       previewBlock.innerHTML = `
         <div class="flex-1 p-3.5 flex flex-col justify-center gap-1.5 overflow-hidden">
           <span class="text-[9px] font-bold text-zinc-400 font-mono tracking-wide uppercase select-none">${fontNameHuman}</span>
-          <div class="font-mono text-base font-medium text-zinc-850 break-all select-all leading-relaxed whitespace-normal">${convertedText}</div>
+          <div class="font-mono text-base font-medium text-zinc-850 break-all select-none leading-relaxed whitespace-normal">${convertedText}</div>
         </div>
         <button class="btn-copy-fancy w-12 shrink-0 flex items-center justify-center hover:bg-rose-50 hover:text-rose-600 text-zinc-400 border-l border-zinc-100 cursor-pointer active:scale-90 transition-all" title="Copy Stylish Nickname">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1041,7 +1041,7 @@ function generateAllNameGenText() {
           <div class="flex items-center gap-2 select-none">
             <span class="text-[8px] font-bold px-1.5 py-0.5 rounded-md border tracking-wide uppercase ${lenBadgeClass}">${textLen} Chars</span>
           </div>
-          <div class="font-mono text-base font-medium text-zinc-850 break-all select-all leading-relaxed whitespace-normal">${convertedText}</div>
+          <div class="font-mono text-base font-medium text-zinc-850 break-all select-none leading-relaxed whitespace-normal">${convertedText}</div>
         </div>
         <div class="flex items-stretch border-l border-zinc-100">
           <button class="btn-edit-namegen w-11 shrink-0 flex items-center justify-center hover:bg-zinc-100 hover:text-zinc-800 text-zinc-400 border-r border-zinc-100 cursor-pointer active:scale-90 transition-all" title="Load styled name to continue editing">
