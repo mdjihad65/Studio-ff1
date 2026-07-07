@@ -1,0 +1,66 @@
+<!-- VIEW 3: AUTHOR PROFILE PAGE -->
+<div id="view-author" class="space-y-8 transition-all duration-300 transform opacity-100 translate-y-0">
+  <section class="text-center space-y-3 max-w-2xl mx-auto py-2">
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 sm:leading-none">
+      Developer Portfolio
+    </h1>
+    <p class="text-sm sm:text-base text-zinc-500 leading-relaxed max-w-xl mx-auto">
+      Meet the developer and designer behind Free Fire Bio Studio.
+    </p>
+  </section>
+
+  <!-- Profile Card -->
+  <section class="bg-white border border-zinc-200/80 rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden max-w-2xl mx-auto">
+    <!-- Hero Accent Banner -->
+    <div class="h-32 bg-rose-500 relative select-none">
+      <div class="absolute -bottom-12 left-6">
+        <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow-md bg-zinc-950">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&h=150&q=80" alt="Mariner Jihad Portrait" class="w-full h-full object-cover" referrerpolicy="no-referrer">
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Content -->
+    <div class="pt-16 p-6 space-y-6">
+      <div class="space-y-1.5 text-left">
+        <h2 class="text-xl font-bold text-zinc-900">Mariner Jihad</h2>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-rose-50 text-rose-600 border border-rose-100 uppercase tracking-wide">developer</span>
+          <div class="flex items-center gap-1.5 bg-zinc-900 text-white border border-zinc-800 rounded px-2 py-0.5 text-[10px] font-bold font-mono uppercase tracking-wide">
+            <span>UID: 7507717672</span>
+            <button id="btn-copy-uid" class="text-rose-400 hover:text-white active:scale-90 transition-all cursor-pointer focus:outline-none flex items-center justify-center ml-1" title="Copy UID">
+              <i class="fa-solid fa-copy text-[10px]"></i>
+            </button>
+          </div>
+        </div>
+        <p class="text-xs text-zinc-400">Competitive Gaming Tools & UI Designer</p>
+      </div>
+
+      <!-- Description -->
+      <p class="text-sm text-zinc-600 leading-relaxed text-left">
+        Hi there! I am <strong>Mariner Jihad</strong>. I designed and coded FF Studio as a responsive, high-fidelity offline utility for competitive esports player cards. My core mission is to empower teams to design pristine signatures, generate aesthetic gaming nicknames, and copy professional clan symbols without wasting diamonds inside the active Garena game client.
+      </p>
+
+      <!-- Contact section -->
+      <div class="space-y-3 text-left">
+        <h4 class="text-xs font-bold text-zinc-800 uppercase tracking-wider select-none">Connect with Developer</h4>
+        <div class="grid grid-cols-1 gap-2.5 text-xs text-zinc-600">
+          <button id="btn-contact-author" data-route="contact" class="btn-contact-trigger w-full flex items-center gap-2.5 p-3 rounded-lg border border-rose-100 bg-rose-50/20 hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer text-left font-sans">
+            <i class="fa-solid fa-envelope text-rose-500 text-sm shrink-0"></i>
+            <span class="font-semibold text-zinc-800">Send Direct Message (Contact Page)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Return home button -->
+      <div class="pt-2 flex justify-start select-none">
+        <button id="btn-author-back-home" data-route="home" class="flex items-center gap-2 py-2.5 px-4 bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs rounded-xl shadow-sm transition-all cursor-pointer active:scale-95">
+          <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+          </svg>
+          <span>Back to homepage</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>

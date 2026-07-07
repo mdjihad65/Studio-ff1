@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free Fire Studio - Custom Game Bio, Fancy Text & Stylish Symbols</title>
+    <meta name="description" content="Free Fire Studio is the ultimate workspace for competitive Garena Free Fire rosters and esports athletes. Design flawless profile signatures, generate aesthetic nicknames, and copy professional clan tags instantly." />
+    <meta name="keywords" content="Free Fire Bio Builder, FF Name Generator, Fancy Text Generator, Free Fire Stylish Symbols, Mariner Jihad, Garena Free Fire symbols, FF signature codes, Free Fire custom bio" />
+    <meta name="author" content="Mariner Jihad" />
+    <link rel="canonical" href="https://ff-studio.netlify.app/" />
+
+    <!-- Open Graph / Facebook Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ff-studio.netlify.app/" />
+    <meta property="og:title" content="Free Fire Studio - Custom Game Bio, Fancy Text & Stylish Symbols" />
+    <meta property="og:description" content="Design flawless profile signatures, generate aesthetic nicknames, and copy professional clan tags instantly for Garena Free Fire." />
+    <meta property="og:image" content="https://i.ibb.co.com/4cvpnJY/20260701-202305.png" />
+    <meta property="og:site_name" content="Free Fire Studio" />
+
+    <!-- Twitter Meta Tags -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://ff-studio.netlify.app/" />
+    <meta property="twitter:title" content="Free Fire Studio - Custom Game Bio, Fancy Text & Stylish Symbols" />
+    <meta property="twitter:description" content="Design flawless profile signatures, generate aesthetic nicknames, and copy professional clan tags instantly for Garena Free Fire." />
+    <meta property="twitter:image" content="https://i.ibb.co.com/4cvpnJY/20260701-202305.png" />
+
+    <!-- JSON-LD Structured Schema Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Free Fire Studio",
+      "alternateName": "Free Fire Profile Workshop",
+      "url": "https://ff-studio.netlify.app/",
+      "image": "https://i.ibb.co.com/4cvpnJY/20260701-202305.png",
+      "description": "The ultimate companion workshop for competitive Garena Free Fire rosters and esports athletes. Design flawless profile signatures, generate aesthetic nicknames, and copy professional clan tags instantly.",
+      "applicationCategory": "GameApplication, UtilitiesApplication",
+      "genre": "gaming",
+      "browserRequirements": "Requires JavaScript and HTML5",
+      "operatingSystem": "All",
+      "author": {
+        "@type": "Person",
+        "name": "Mariner Jihad",
+        "jobTitle": "Competitive Gaming Tools & UI Designer"
+      },
+      "creator": {
+        "@type": "Person",
+        "name": "Mariner Jihad"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0.00",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Free Fire Bio Builder",
+        "Free Fire Name Generator",
+        "Fancy Text Generator",
+        "Stylish Gaming Symbols Matrix"
+      ]
+    }
+    </script>
+    <!-- Preload critical fonts and branding assets -->
+    <link rel="preload" href="/font/gff-latin-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="https://i.ibb.co.com/4cvpnJY/20260701-202305.png" as="image">
+    <!-- Link the processed stylesheet containing custom effects, fonts and utilities -->
+    <link rel="stylesheet" href="/src/style.css">
+    <!-- FontAwesome CSS for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind Play CDN for static compilation flexibility -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["GFF Latin Regular", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+              mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+              logo: ["Alex Brush", "cursive"]
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-[#fafafa] text-[#09090b] font-sans antialiased selection:bg-rose-500 selection:text-white min-h-screen flex flex-col justify-between animate-fade-in">
+    <!-- Top thin loading progress bar for page switching -->
+    <div id="top-loading-bar" class="fixed top-0 left-0 h-[2.5px] bg-rose-600 z-[9999] transition-all duration-300 ease-out w-0 opacity-0 pointer-events-none"></div>
+
+    <!-- PRELOADER OVERLAY -->
+    <div id="preloader" class="fixed inset-0 z-50 bg-[#fafafa] flex flex-col items-center justify-center transition-all duration-500 ease-in-out">
+      <div class="flex flex-col items-center gap-4">
+        <span class="loader"></span>
+      </div>
+    </div>
+
+    <div id="page-wrapper" class="flex flex-col min-h-screen justify-between transition-all duration-[350ms]">
+
+      <!-- A. GLOBAL HEADER -->
+      <header id="main-header" class="hidden w-full bg-white/80 backdrop-blur-md border-b border-zinc-200/80 sticky top-0 z-40 transition-all duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+          <!-- Brand Logo -->
+          <button id="btn-header-logo-home" data-route="home" class="flex items-center gap-2.5 group focus:outline-none cursor-pointer text-left">
+            <div class="w-10 h-10 flex items-center justify-center group-hover:scale-105 transition-all duration-300">
+              <img src="https://i.ibb.co.com/4cvpnJY/20260701-202305.png" alt="Free Fire Studio Logo" class="w-full h-full object-contain" referrerpolicy="no-referrer">
+            </div>
+            <span class="font-bold text-base sm:text-lg tracking-tight text-zinc-900">
+              Free Fire <span class="text-rose-600 font-extrabold">Studio</span>
+            </span>
+          </button>
+
+          <!-- Menu Action -->
+          <button id="btn-menu-toggle" class="p-2 rounded-lg hover:bg-zinc-100 border border-zinc-200/60 active:scale-95 transition-all cursor-pointer flex items-center justify-center" aria-label="Toggle navigation menu">
+            <i class="fa-solid fa-bars text-zinc-600 text-base"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- B. MAIN PAGES PORT WRAPPER (SPA Injection Node) -->
+      <main id="app" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <!-- SPA views are fetched and injected here programmatically -->
+      </main>
+
+      <!-- G. FOOTER CREDITS -->
+      <footer class="w-full bg-white border-t border-zinc-200/80 pt-10 pb-4 select-none">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+          <div class="flex flex-col items-center gap-6 pb-6 border-b border-zinc-100">
+            <!-- Brand and Description -->
+            <div class="space-y-2 flex flex-col items-center">
+              <div class="flex items-center justify-center gap-2">
+                <div class="w-8 h-8 flex items-center justify-center">
+                  <img src="https://i.ibb.co.com/4cvpnJY/20260701-202305.png" alt="FF Studio Logo" class="w-full h-full object-contain" referrerpolicy="no-referrer">
+                </div>
+                <span class="font-bold text-sm tracking-tight text-zinc-900">
+                  Free Fire <span class="text-rose-600 font-extrabold">Studio</span>
+                </span>
+              </div>
+              <p class="text-xs text-zinc-400 leading-relaxed max-w-md mx-auto text-center">
+                Free Fire Studio is a localized utility designed for competitive teams and gaming rosters to design and format customized glowing profile signatures, stylish nickname texts, and esports symbols.
+              </p>
+            </div>
+
+            <!-- Flattened Resource Links -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+              <button class="btn-info-trigger px-3 py-1.5 rounded-full text-xs font-semibold text-zinc-600 bg-zinc-100/80 border border-zinc-200/60 hover:text-rose-600 hover:bg-rose-50/50 hover:border-rose-200 transition-all duration-300 cursor-pointer flex items-center gap-1.5 shadow-sm" data-page="about">
+                <i class="fa-solid fa-circle-info text-[10.5px] text-zinc-400"></i>
+                <span>About Studio</span>
+              </button>
+              <button class="btn-info-trigger px-3 py-1.5 rounded-full text-xs font-semibold text-zinc-600 bg-zinc-100/80 border border-zinc-200/60 hover:text-rose-600 hover:bg-rose-50/50 hover:border-rose-200 transition-all duration-300 cursor-pointer flex items-center gap-1.5 shadow-sm" data-page="faq">
+                <i class="fa-solid fa-circle-question text-[10.5px] text-zinc-400"></i>
+                <span>FAQ & Help</span>
+              </button>
+              <button class="btn-info-trigger px-3 py-1.5 rounded-full text-xs font-semibold text-zinc-600 bg-zinc-100/80 border border-zinc-200/60 hover:text-rose-600 hover:bg-rose-50/50 hover:border-rose-200 transition-all duration-300 cursor-pointer flex items-center gap-1.5 shadow-sm" data-page="disclaimer">
+                <i class="fa-solid fa-triangle-exclamation text-[10.5px] text-zinc-400"></i>
+                <span>Legal Disclaimer</span>
+              </button>
+              <button class="btn-info-trigger px-3 py-1.5 rounded-full text-xs font-semibold text-zinc-600 bg-zinc-100/80 border border-zinc-200/60 hover:text-rose-600 hover:bg-rose-50/50 hover:border-rose-200 transition-all duration-300 cursor-pointer flex items-center gap-1.5 shadow-sm" data-page="terms">
+                <i class="fa-solid fa-file-contract text-[10.5px] text-zinc-400"></i>
+                <span>Terms of Service</span>
+              </button>
+              <button class="btn-info-trigger px-3 py-1.5 rounded-full text-xs font-semibold text-zinc-600 bg-zinc-100/80 border border-zinc-200/60 hover:text-rose-600 hover:bg-rose-50/50 hover:border-rose-200 transition-all duration-300 cursor-pointer flex items-center gap-1.5 shadow-sm" data-page="privacy">
+                <i class="fa-solid fa-shield-halved text-[10.5px] text-zinc-400"></i>
+                <span>Privacy Policy</span>
+              </button>
+              <button id="btn-contact-footer" data-route="contact" class="btn-contact-trigger px-3 py-1.5 rounded-full text-xs font-semibold text-zinc-600 bg-zinc-100/80 border border-zinc-200/60 hover:text-rose-600 hover:bg-rose-50/50 hover:border-rose-200 transition-all duration-300 cursor-pointer flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-envelope text-[10.5px] text-zinc-400"></i>
+                <span>Contact Us</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Separately Highlighted Disclaimer Banner -->
+          <div class="mt-6 px-4 py-3 bg-rose-50/50 border border-rose-100 rounded-xl flex items-center justify-center gap-2 max-w-lg mx-auto">
+            <svg class="w-4 h-4 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+            </svg>
+            <p class="text-xs text-rose-800/90 font-medium leading-none text-center">
+              <strong>Notice:</strong> Unofficial fan tool. Not affiliated with Garena or Free Fire.
+            </p>
+          </div>
+
+          <!-- Copyright Info Row -->
+          <div class="flex flex-col items-center justify-center gap-3 pt-6 text-center">
+            <p class="text-xs text-zinc-400 leading-relaxed text-center">
+              &copy; 2026 Free Fire Studio. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- H. SLIDE-OUT MENU DRAWER -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-zinc-950/40 backdrop-blur-md z-40 transition-opacity duration-300 opacity-0 pointer-events-none"></div>
+    <aside id="nav-sidebar" class="fixed top-0 right-0 h-full w-72 max-w-full bg-white border-l border-zinc-200 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between select-none">
+      <!-- Sidebar Header -->
+      <div class="p-5 border-b border-zinc-100 flex items-center justify-between">
+        <span class="font-bold text-sm text-zinc-900 uppercase tracking-widest">Navigation</span>
+        <button id="btn-close-sidebar" class="p-1.5 rounded-lg hover:bg-zinc-100 text-zinc-400 hover:text-zinc-900 active:scale-95 transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Sidebar Body Links -->
+      <div class="flex-1 p-5 space-y-5 overflow-y-auto">
+        <!-- Section: Creator Tools (FIRST) -->
+        <div class="space-y-2">
+          <h4 class="text-[10px] font-bold text-rose-500 uppercase tracking-wider px-3 select-none">Creator Tools</h4>
+          <button id="sidebar-link-bio" data-route="bio" class="w-full text-left flex items-center justify-between p-3 rounded-lg text-sm font-medium text-zinc-600 bg-zinc-50/50 border border-zinc-100/80 transition-all duration-300 hover:text-rose-600 hover:bg-rose-50/50 hover:translate-x-1 hover:shadow-sm cursor-pointer">
+            <span class="flex items-center gap-2.5">
+              <i class="fa-solid fa-signature text-sm w-4 text-center shrink-0"></i>
+              <span>Free Fire Bio Builder</span>
+            </span>
+            <span class="tool-badge text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-md bg-zinc-100 text-zinc-500 border border-zinc-200/40 tracking-wider">Tool</span>
+          </button>
+          <button id="sidebar-link-namegen" data-route="namegen" class="w-full text-left flex items-center justify-between p-3 rounded-lg text-sm font-medium text-zinc-600 bg-zinc-50/50 border border-zinc-100/80 transition-all duration-300 hover:text-rose-600 hover:bg-rose-50/50 hover:translate-x-1 hover:shadow-sm cursor-pointer">
+            <span class="flex items-center gap-2.5">
+              <i class="fa-solid fa-gamepad text-sm w-4 text-center shrink-0"></i>
+              <span>Free Fire Name Generator</span>
+            </span>
+            <span class="tool-badge text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-md bg-zinc-100 text-zinc-500 border border-zinc-200/40 tracking-wider">Tool</span>
+          </button>
+          <button id="sidebar-link-fancy" data-route="fancy" class="w-full text-left flex items-center justify-between p-3 rounded-lg text-sm font-medium text-zinc-600 bg-zinc-50/50 border border-zinc-100/80 transition-all duration-300 hover:text-rose-600 hover:bg-rose-50/50 hover:translate-x-1 hover:shadow-sm cursor-pointer">
+            <span class="flex items-center gap-2.5">
+              <i class="fa-solid fa-wand-magic-sparkles text-sm w-4 text-center shrink-0"></i>
+              <span>Fancy Text Generator</span>
+            </span>
+            <span class="tool-badge text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-md bg-zinc-100 text-zinc-500 border border-zinc-200/40 tracking-wider">Tool</span>
+          </button>
+          <button id="sidebar-link-symbols" data-route="symbols" class="w-full text-left flex items-center justify-between p-3 rounded-lg text-sm font-medium text-zinc-600 bg-zinc-50/50 border border-zinc-100/80 transition-all duration-300 hover:text-rose-600 hover:bg-rose-50/50 hover:translate-x-1 hover:shadow-sm cursor-pointer">
+            <span class="flex items-center gap-2.5">
+              <i class="fa-solid fa-bolt text-sm w-4 text-center shrink-0"></i>
+              <span>Free Fire Stylish Symbols</span>
+            </span>
+            <span class="tool-badge text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-md bg-zinc-100 text-zinc-500 border border-zinc-200/40 tracking-wider">Tool</span>
+          </button>
+        </div>
+
+        <!-- Section: Pages & Workspaces (SECOND) -->
+        <div class="space-y-2">
+          <h4 class="text-[10px] font-bold text-zinc-400 uppercase tracking-wider px-3 select-none">Pages & Workspaces</h4>
+          <button id="sidebar-link-home" data-route="home" class="w-full text-left flex items-center gap-2.5 p-3 rounded-lg text-sm font-semibold text-zinc-950 bg-zinc-100 border border-zinc-200/80 transition-all duration-300 hover:translate-x-1 hover:shadow-sm cursor-pointer">
+            <i class="fa-solid fa-house text-zinc-500 text-sm w-4 text-center shrink-0"></i>
+            <span>Home Workspace</span>
+          </button>
+          <button id="sidebar-link-contact" data-route="contact" class="btn-contact-trigger w-full text-left flex items-center gap-2.5 p-3 rounded-lg text-sm font-medium text-zinc-600 bg-zinc-50 border border-zinc-100 transition-all duration-300 hover:text-zinc-900 hover:bg-zinc-100/50 hover:translate-x-1 hover:shadow-sm cursor-pointer">
+            <i class="fa-solid fa-envelope text-zinc-400 text-sm w-4 text-center shrink-0"></i>
+            <span>Contact Us</span>
+          </button>
+          <button id="sidebar-link-profile-item" data-route="author" class="w-full text-left flex items-center gap-2.5 p-3 rounded-lg text-sm font-medium text-zinc-600 bg-zinc-50 border border-zinc-100 transition-all duration-300 hover:text-zinc-900 hover:bg-zinc-100/50 hover:translate-x-1 hover:shadow-sm cursor-pointer">
+            <i class="fa-solid fa-user text-zinc-400 text-sm w-4 text-center shrink-0"></i>
+            <span>Developer Profile</span>
+          </button>
+        </div>
+
+        <!-- Submenu Separator & List Header -->
+        <div class="pt-2">
+          <h4 class="text-[10px] font-bold text-zinc-400 uppercase tracking-wider mb-2.5 px-3">Help & Information</h4>
+          <!-- Submenu List items -->
+          <div class="space-y-1 bg-zinc-50 p-1.5 rounded-xl border border-zinc-100">
+            <button class="btn-info-trigger w-full text-left py-2 px-3 text-xs font-semibold text-zinc-600 hover:text-rose-600 hover:bg-white hover:translate-x-1 hover:shadow-sm rounded-lg transition-all duration-200 cursor-pointer" data-page="about">
+              • About Studio
+            </button>
+            <button class="btn-info-trigger w-full text-left py-2 px-3 text-xs font-semibold text-zinc-600 hover:text-rose-600 hover:bg-white hover:translate-x-1 hover:shadow-sm rounded-lg transition-all duration-200 cursor-pointer" data-page="faq">
+              • F.A.Q. Help
+            </button>
+            <button class="btn-info-trigger w-full text-left py-2 px-3 text-xs font-semibold text-zinc-600 hover:text-rose-600 hover:bg-white hover:translate-x-1 hover:shadow-sm rounded-lg transition-all duration-200 cursor-pointer" data-page="disclaimer">
+              • Legal Disclaimer
+            </button>
+            <button class="btn-info-trigger w-full text-left py-2 px-3 text-xs font-semibold text-zinc-600 hover:text-rose-600 hover:bg-white hover:translate-x-1 hover:shadow-sm rounded-lg transition-all duration-200 cursor-pointer" data-page="privacy">
+              • Privacy Policy
+            </button>
+            <button class="btn-info-trigger w-full text-left py-2 px-3 text-xs font-semibold text-zinc-600 hover:text-rose-600 hover:bg-white hover:translate-x-1 hover:shadow-sm rounded-lg transition-all duration-200 cursor-pointer" data-page="terms">
+              • Terms of Service
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer (Author Profile Button) -->
+      <button id="btn-sidebar-author" data-route="author" class="w-full p-4 border-t border-zinc-100 bg-zinc-50/50 flex items-center justify-between hover:bg-zinc-100/85 transition-all duration-300 group focus:outline-none cursor-pointer text-left select-none">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center border border-zinc-200 bg-zinc-900 shadow-sm group-hover:scale-105 transition-transform duration-300">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&h=150&q=80" alt="Mariner Jihad Portrait" class="w-full h-full object-cover" referrerpolicy="no-referrer">
+          </div>
+          <div class="flex flex-col">
+            <span class="font-bold text-xs tracking-tight text-zinc-900 leading-tight group-hover:text-rose-600 transition-colors">Mariner Jihad</span>
+            <span class="text-[9px] text-zinc-400 font-medium leading-none">Developer Profile</span>
+          </div>
+        </div>
+        <!-- Rightward arrow to go to profile page -->
+        <svg class="w-4 h-4 text-rose-500 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </button>
+    </aside>
+
+    <!-- Radial Wheel Color Picker Modal Popup -->
+    <div id="picker-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-zinc-950/60 backdrop-blur-md hidden transition-all duration-300 select-none">
+      <div class="bg-white border border-zinc-200/80 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden transform scale-95 opacity-0 transition-all duration-300" id="picker-modal-content">
+        
+        <!-- Header -->
+        <div class="p-4 border-b border-zinc-100 flex items-center justify-between bg-zinc-50/50">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.7-2.831m-11.9 4.905l5.054-5.054m-2.875 2.875L1.75 19.5m16.5-16.5a2.25 2.25 0 113.182 3.182l-5.484 5.484-3.182-3.182L18.25 3z" />
+            </svg>
+            <span class="font-bold text-sm text-zinc-900 uppercase tracking-wider">Radial Color Wheel</span>
+          </div>
+          <button id="btn-close-picker-modal" class="p-1.5 rounded-lg hover:bg-zinc-100 text-zinc-400 hover:text-zinc-900 transition-colors cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Body: Canvas-based HSV wheel -->
+        <div class="p-6 space-y-5">
+          <div class="flex flex-col gap-4">
+            
+            <!-- Color Wheel Canvas Container -->
+            <div class="flex justify-center py-1">
+              <canvas id="color-wheel-canvas" width="220" height="220" class="cursor-crosshair rounded-full shadow-md border border-zinc-200/80 bg-white"></canvas>
+            </div>
+
+            <!-- Brightness (Value) Range Slider -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs font-bold text-zinc-500 uppercase tracking-wide">
+                <span>Brightness</span>
+                <span id="picker-v-val" class="font-mono text-amber-500 font-extrabold">100%</span>
+              </div>
+              <input type="range" id="picker-brightness-slider" min="0" max="100" value="100" class="w-full h-1.5 bg-zinc-200 rounded-lg appearance-none cursor-pointer accent-rose-600">
+            </div>
+
+            <!-- 10 Suggested Colors Palette Row -->
+            <div class="space-y-1.5">
+              <span class="block text-[10px] font-bold text-zinc-400 uppercase tracking-wider text-left">Suggested Glowing Colors</span>
+              <div class="flex items-center gap-2 overflow-x-auto pb-1.5 scrollbar-thin select-none" id="suggested-colors-container">
+                <button type="button" class="btn-suggested-color w-8 h-8 rounded-lg shrink-0 border border-zinc-200 shadow-sm transition-all hover:scale-110 active:scale-95 focus:outline-none cursor-pointer" data-hex="FF0000" style="background-color: #FF0000;" title="Vibrant Red"></button>
+                <button type="button" class="btn-suggested-color w-8 h-8 rounded-lg shrink-0 border border-zinc-200 shadow-sm transition-all hover:scale-110 active:scale-95 focus:outline-none cursor-pointer" data-hex="FFFF00" style="background-color: #FFFF00;" title="Neon Gold/Yellow"></button>
+                <button type="button" class="btn-suggested-color w-8 h-8 rounded-lg shrink-0 border border-zinc-200 shadow-sm transition-all hover:scale-110 active:scale-95 focus:outline-none cursor-pointer" data-hex="00FF00" style="background-color: #00FF00;" title="Neon Green"></button>
+                <button type="button" class="btn-suggested-color w-8 h-8 rounded-lg shrink-0 border border-zinc-200 shadow-sm transition-all hover:scale-110 active:scale-95 focus:outline-none cursor-pointer" data-hex="00FFFF" style="background-color: #00FFFF;" title="Electric Cyan"></button>
+                <button type="button" class="btn-suggested-color w-8 h-8 rounded-lg shrink-0 border border-zinc-200 shadow-sm transition-all hover:scale-110 active:scale-95 focus:outline-none cursor-pointer" data-hex="FFFFFF" style="background-color: #FFFFFF;" title="Pure White"></button>
+                <button type="button" class="btn-suggested-color w-8 h-8 rounded-lg shrink-0 border border-zinc-200 shadow-sm transition-all hover:scale-110 active:scale-95 focus:outline-none cursor-pointer" data-hex="FF00FF" style="background-color: #FF00FF;" title="Bright Pink"></button>
+                <button type="button" class="btn-suggested-color w-8 h-8 rounded-lg shrink-0 border border-zinc-200 shadow-sm transition-all hover:scale-110 active:scale-95 focus:outline-none cursor-pointer" data-hex="FF8000" style="background-color: #FF8000;" title="Bright Orange"></button>
+                <button type="button" class="btn-suggested-color w-8 h-8 rounded-lg shrink-0 border border-zinc-200 shadow-sm transition-all hover:scale-110 active:scale-95 focus:outline-none cursor-pointer" data-hex="8000FF" style="background-color: #8000FF;" title="Rich Purple"></button>
+                <button type="button" class="btn-suggested-color w-8 h-8 rounded-lg shrink-0 border border-zinc-200 shadow-sm transition-all hover:scale-110 active:scale-95 focus:outline-none cursor-pointer" data-hex="38BDF8" style="background-color: #38BDF8;" title="Sky Blue"></button>
+                <button type="button" class="btn-suggested-color w-8 h-8 rounded-lg shrink-0 border border-zinc-200 shadow-sm transition-all hover:scale-110 active:scale-95 focus:outline-none cursor-pointer" data-hex="4ADE80" style="background-color: #4ADE80;" title="Mint Green"></button>
+              </div>
+            </div>
+            
+            <!-- Live Swatch preview & Generated Hex block -->
+            <div class="output flex items-center justify-between gap-4 bg-zinc-50 border border-zinc-200 rounded-xl p-4 mt-2">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 shrink-0 rounded-lg border border-zinc-200 shadow-inner transition-colors duration-200" id="picker-swatch" style="background-color: #E11D48;"></div>
+                <div class="space-y-1 text-left">
+                  <div class="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">In-Game Tag</div>
+                  <code class="output-text font-mono text-xs font-bold bg-white border border-zinc-200 px-2 py-1 rounded-lg text-rose-600 inline-block shadow-sm tracking-wide" id="picker-hex-text">
+                    [E11D48]
+                  </code>
+                </div>
+              </div>
+
+              <!-- Manual Hex Input -->
+              <div class="w-24 space-y-1 text-left">
+                <label for="picker-hex-input" class="block text-[10px] font-bold text-zinc-400 uppercase tracking-wider">Manual Hex</label>
+                <div class="relative flex items-center">
+                  <span class="absolute left-2.5 text-xs text-zinc-400 font-mono">#</span>
+                  <input type="text" id="picker-hex-input" maxlength="6" value="E11D48" class="w-full pl-6 pr-2 py-1.5 text-xs font-mono font-bold bg-white border border-zinc-200 rounded-lg text-zinc-800 focus:outline-none focus:ring-1 focus:ring-rose-500 uppercase shadow-sm">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="p-4 border-t border-zinc-100 bg-zinc-50/50 flex gap-2">
+          <button id="btn-cancel-picker" class="flex-1 py-2 px-3 border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 font-bold text-xs rounded-lg active:scale-95 transition-all cursor-pointer">
+            Cancel
+          </button>
+          <button id="btn-select-picker" class="flex-1 py-2 px-3 bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs rounded-lg shadow-sm active:scale-95 transition-all cursor-pointer">
+            Inject Tag
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Elegant Help & Legal Modal Popup -->
+    <div id="info-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-zinc-950/60 backdrop-blur-md hidden transition-all duration-300 select-none">
+      <div class="bg-white border border-zinc-200 rounded-2xl w-full max-w-lg shadow-2xl flex flex-col max-h-[85vh] overflow-hidden transform scale-95 opacity-0 transition-all duration-300" id="info-modal-content">
+        
+        <!-- Modal Header -->
+        <div class="p-5 border-b border-zinc-100 flex items-center justify-between bg-zinc-50/50">
+          <h3 id="info-modal-title" class="font-bold text-base text-zinc-900 tracking-tight flex items-center gap-2">
+            <!-- Injected dynamically -->
+          </h3>
+          <button id="btn-close-info-modal" class="p-1.5 rounded-lg hover:bg-zinc-100 text-zinc-400 hover:text-zinc-900 transition-colors cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-6 overflow-y-auto text-sm text-zinc-600 leading-relaxed space-y-4" id="info-modal-body">
+          <!-- Injected dynamically -->
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="p-4 border-t border-zinc-100 bg-zinc-50/50 flex justify-end">
+          <button id="btn-close-info-modal-footer" class="px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs rounded-lg shadow-sm transition-colors cursor-pointer">
+            Close Window
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back to Top Floating Button -->
+    <button id="btn-back-to-top" class="fixed bottom-6 right-6 z-40 bg-rose-600 hover:bg-rose-700 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 transform scale-0 opacity-0 pointer-events-none cursor-pointer hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-rose-500/50" title="Back to Top">
+      <i class="fa-solid fa-arrow-up text-base animate-bounce-subtle"></i>
+    </button>
+
+    <!-- Toast Notifications Floating Stack Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm pointer-events-none select-none">
+      <!-- Toast nodes are dynamically created and appended here by showToast() in app.js -->
+    </div>
+
+    <!-- Script loading for programmatic bindings -->
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
